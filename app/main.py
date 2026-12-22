@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from app.schemas.research import ResearchRequest, ResearchResponse
 
 app = FastAPI(
@@ -19,6 +19,11 @@ def root():
 
 @app.post("/research", response_model=ResearchResponse)
 def create_research_request(request:ResearchRequest):
+    if request.topic.lower() == "error":
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid research topic"
+        )
     return {
         "message": "Research request received.",
         "topic": request.topic

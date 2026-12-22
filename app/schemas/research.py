@@ -8,3 +8,4 @@ class ResearchRequest(BaseModel):
 class ResearchResponse(BaseModel):
     message: str
     topic: str
+    
