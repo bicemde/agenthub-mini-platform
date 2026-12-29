@@ -1,20 +1,23 @@
+
 from fastapi import FastAPI, HTTPException
+
 from app.schemas.research import ResearchRequest, ResearchResponse
 from app.services.llm_service import generate_response
 
+
 app = FastAPI(
-    title="AgentHub Mini Platform",
-    description="A modular AI agent platform built with FastAPI",
+    title="AI Research Assistant",
+    description="An AI-powered research assistant for business and technology insights.",
     version="0.1.0"
 )
+
 
 @app.get("/")
 def root():
     return {
-        "message": "Welcome to Agenthub",
+        "message": "Welcome to AI Research Assistant",
         "status": "running"
     }
-
 
 
 @app.post("/research", response_model=ResearchResponse)
@@ -26,9 +29,16 @@ def create_research(request: ResearchRequest):
             detail="Invalid research topic"
         )
 
-    prompt = (
-        f"Explain the following research topic clearly: {request.topic}"
-    )
+    prompt = f"""
+    You are an AI research assistant.
+
+    Analyze the following business or technology topic:
+    {request.topic}
+
+    Provide a clear, structured and evidence-aware response.
+    Distinguish established facts from assumptions.
+    If information is uncertain or unavailable, state this clearly.
+    """
 
     try:
         answer = generate_response(prompt)
